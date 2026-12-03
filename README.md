@@ -6,6 +6,8 @@ Interactive D3.js visualization of French presidential and legislative elections
 
 ![Presidential elections page: ratio map, department drill-down and margin map](docs/demo-presidential.gif)
 
+*The demo GIFs were recorded in 2023 with the original French interface. The live demo is in English.*
+
 ## Context
 
 - **Course:** INF552 Data Visualization, École Polytechnique, fall 2023 (final project).
@@ -28,7 +30,7 @@ A landing page leads to two linked pages.
 5. **Candidate card.** Clicking a bar shows the candidate's photo, party, political position and ideologies.
 6. **Candidate vote map.** The selected candidate's votes in each department.
 
-**Legislative elections (12th to 16th legislatures, 2002–2027).** A ratio map by department for each round, next to a 577-seat hemicycle of the National Assembly. Seats are colored by parliamentary group and ordered from left to right. Hovering a seat shows the group's name, seat count, position and ideologies.
+**Legislative elections (12th to 16th legislatures, 2002–2024).** A ratio map by department for each round, next to a 577-seat hemicycle of the National Assembly. Seats are colored by parliamentary group and ordered from left to right. Hovering a seat shows the group's name, seat count, position and ideologies.
 
 Blank votes were counted together with invalid votes before 2014, so the blank-vote ratios are available from 2014 onwards.
 
