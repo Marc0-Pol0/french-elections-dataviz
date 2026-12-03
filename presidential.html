@@ -3,6 +3,7 @@
 
 <head>
     <meta charset="utf-8">
+    <link rel="icon" href="data:,">
     <title>Presidential elections – French Elections Visualization</title>
     <!-- https://d3js.org/ -->
     <script type="text/javascript" src="js/vendor/d3.v7.min.js"></script>
@@ -48,6 +49,15 @@
         /* CSS rules for the main SVG */
         body {
             background-color: #747465;
+        }
+
+        #loadingMessage {
+            position: absolute;
+            top: 20px;
+            left: 700px;
+            font-family: sans-serif;
+            font-size: 16px;
+            color: #fff;
         }
 
         #goToPresidential {
@@ -160,6 +170,7 @@
             <option value="exprimes,votants">Ratio of valid votes to voters</option>
         </select>
         <button id="franceButton" onclick="back_to_france_candidates()">Back to France</button>
+        <span id="loadingMessage">Loading election data…</span>
     </div>
 
     <script>

@@ -11,26 +11,70 @@ const ctx = {
     selected_dept_code:null,
     selected_dept_name:null,
     selected_dept_feature:null,                               // department currently visualised
+    general_info:{},                                          // {commune_code: {elections: {election: participation figures}}}
+    candidates:{},                                            // {commune_code: {elections: {election: [candidate votes]}}}
+    pending_loads:0,                                          // number of election data loads in progress
 };
+
+// Election data is split into one pair of files per election (built by scripts/build_data.py).
+// Files are loaded on demand and merged into ctx.general_info and ctx.candidates.
+const election_loads = {};
+
+function merge_election(target, election, communes) {
+    for (const code in communes) {
+        if (target[code] === undefined) { target[code] = {elections: {}}; }
+        target[code]['elections'][election] = communes[code];
+    }
+}
+
+function load_election(election) {
+    if (election_loads[election] === undefined) {
+        election_loads[election] = Promise.all([
+            d3.json('data/presidential/' + election + '.general.json'),
+            d3.json('data/presidential/' + election + '.candidates.json'),
+        ]).then(function([general, candidates]) {
+            merge_election(ctx.general_info, election, general);
+            merge_election(ctx.candidates, election, candidates);
+        }).catch(function(error) {
+            delete election_loads[election];  // allow a retry
+            throw error;
+        });
+    }
+    return election_loads[election];
+}
+
+// Loads an election and its second round (needed by the margin map)
+function load_election_rounds(election) {
+    const rounds = [...new Set([election, election.replace('t1', 't2')])];
+    return Promise.all(rounds.map(load_election));
+}
+
+// Shows the loading message until the promise settles
+function with_loading_message(promise) {
+    ctx.pending_loads++;
+    d3.select('#loadingMessage').style('display', null);
+    return promise.finally(function() {
+        ctx.pending_loads--;
+        if (ctx.pending_loads == 0) { d3.select('#loadingMessage').style('display', 'none'); }
+    });
+}
 
 function loadData() {
     // An array of promises for loading the data files
     const promises = [
     d3.json("data/contour-des-departements.geojson"),
     d3.json("data/contour-des-communes.geojson"),
-    d3.json('data/general_infos_par_communes.json'),
-    d3.json('data/listes_candidats_par_communes.json'),
     d3.json('data/candidate_parties.json'),
     d3.json('data/parties.json'),
+    load_election_rounds(ctx.selected_election),
     ];
-    Promise.all(promises)  //  we run all the promises that are in array
+    update_blank_vote_options();
+    with_loading_message(Promise.all(promises))  //  we run all the promises that are in array
     .then(function(data) { // waiting for them to load
         ctx.departments         =  data[0];
         ctx.communes            =  data[1];
-        ctx.general_info        =  data[2];
-        ctx.candidates          =  data[3];
-        ctx.candidate_party     =  data[4];
-        ctx.party_info          =  data[5];
+        ctx.candidate_party     =  data[2];
+        ctx.party_info          =  data[3];
 
     // Define a projection for France (Albers projection)
     ctx.proj_centered_on_france = d3.geoAlbers()
@@ -179,7 +223,7 @@ function depts_ratio_visualization(){
         .attr("height", 20)
         .style("fill", "url(#legendGradient)");
         var legendLabels = legend.selectAll(".legend-label")
-        .data([ctx.min_ratio_of_dep, (ctx.min_ratio_of_dep + ctx.max_ratio_of_dep) / 4, (ctx.min_ratio_of_dep + ctx.max_ratio_of_dep) / 2, (ctx.min_ratio_of_dep + 3 * ctx.max_ratio_of_dep) / 4, ctx.max_ratio_of_dep])
+        .data([ctx.min_ratio_of_dep, (3 * ctx.min_ratio_of_dep + ctx.max_ratio_of_dep) / 4, (ctx.min_ratio_of_dep + ctx.max_ratio_of_dep) / 2, (ctx.min_ratio_of_dep + 3 * ctx.max_ratio_of_dep) / 4, ctx.max_ratio_of_dep])
         .enter()
         .append("text")
         .attr("class", "legend-label")
@@ -412,24 +456,51 @@ function updateElection() {
     // Get the selected election from the dropdown menu
     var selectedElection = document.getElementById("electionSelect").value;
     ctx.selected_election=selectedElection
+    update_blank_vote_options()
 
+    with_loading_message(load_election_rounds(selectedElection)).then(function() {
+        if (ctx.selected_election != selectedElection) { return; }  // another election was selected meanwhile
 
-    depts_ratio_visualization()
-    if(ctx.selected_dept_feature!=null){ show_department_map(ctx.selected_dept_feature)}
+        depts_ratio_visualization()
+        if(ctx.selected_dept_feature!=null){ show_department_map(ctx.selected_dept_feature)}
 
-    if (ctx.selected_commune_code!=null){
-        show_commune_candidates(ctx.selected_commune_code,ctx.selected_commune_name)
+        if (ctx.selected_commune_code!=null){
+            show_commune_candidates(ctx.selected_commune_code,ctx.selected_commune_name)
 
+        }
+        else if (ctx.selected_dept_code!=null){
+            show_department_candidates(ctx.selected_dept_code,ctx.selected_dept_name)
+        }
+        else {
+            show_france_candidates()
+        };
+
+        depts_margin_current_election_round2()
+    }).catch(function(error){console.log(error)});
+}
+
+// Blank votes were counted together with invalid votes before 2014,
+// so the source has no blank-vote figures for earlier elections.
+function update_blank_vote_options() {
+    const no_blank_votes = parseInt(ctx.selected_election.slice(0, 4)) < 2014;
+    d3.selectAll('#visSelect option')
+        .filter(function() { return this.value.startsWith('blancs'); })
+        .property('disabled', no_blank_votes);
+    if (no_blank_votes && ctx.ratio_numerator == 'blancs') {
+        document.getElementById('visSelect').value = 'abstentions,inscrits';
+        read_ratio_selection();
     }
-    else if (ctx.selected_dept_code!=null){
-        show_department_candidates(ctx.selected_dept_code,ctx.selected_dept_name)
-    }
-    else {
-        show_france_candidates()
-    };
+}
 
-    depts_margin_current_election_round2()
+function read_ratio_selection() {
+    var selectedOption = d3.select("#visSelect option:checked");
+    ctx.ratio_label = selectedOption.text();
 
+    // Get the selected ratio from the dropdown menu
+    ctx.ratio_category = document.getElementById("visSelect").value;
+    var values = ctx.ratio_category.split(',');
+    ctx.ratio_numerator   =values[0];
+    ctx.ratio_denominator =values[1];
 }
 
 function updateVis() {
@@ -439,15 +510,7 @@ function updateVis() {
     ctx.svg_candidate_card.selectAll('text').remove()
     ctx.svg_candidate_card.selectAll('image').remove()
 
-    var selectedOption = d3.select("#visSelect option:checked");
-    var selected_ratio_text = selectedOption.text();
-    ctx.ratio_label=selected_ratio_text
-
-    // Get the selected ratio from the dropdown menu
-    ctx.ratio_category = document.getElementById("visSelect").value;
-    var values = ctx.ratio_category.split(',');
-    ctx.ratio_numerator   =values[0];
-    ctx.ratio_denominator =values[1];
+    read_ratio_selection();
 
     depts_ratio_visualization()
     if(ctx.selected_dept_feature!=null){ show_department_map(ctx.selected_dept_feature)}
@@ -944,7 +1007,7 @@ function show_department_map(d){ // d = department feature
         .attr("height", 20)
         .style("fill", "url(#legendGradient)");
         var legendLabels = legend.selectAll(".legend-label")
-        .data([ctx.min_ratio_of_dep, (ctx.min_ratio_of_dep + ctx.max_ratio_of_dep) / 4, (ctx.min_ratio_of_dep + ctx.max_ratio_of_dep) / 2, (ctx.min_ratio_of_dep + 3 * ctx.max_ratio_of_dep) / 4, ctx.max_ratio_of_dep])
+        .data([ctx.min_ratio_of_dep, (3 * ctx.min_ratio_of_dep + ctx.max_ratio_of_dep) / 4, (ctx.min_ratio_of_dep + ctx.max_ratio_of_dep) / 2, (ctx.min_ratio_of_dep + 3 * ctx.max_ratio_of_dep) / 4, ctx.max_ratio_of_dep])
         .enter()
         .append("text")
         .attr("class", "legend-label")

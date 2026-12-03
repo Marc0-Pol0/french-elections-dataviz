@@ -35,14 +35,12 @@ function loadData() {
         d3.json("data/parliamentary_groups.json"),
         d3.json("data/seats.json"),
         d3.json("data/contour-des-departements.geojson"),
-        d3.json("data/contour-des-communes.geojson"),
         d3.json('data/legi_communes.json')
-    ]).then(([legislaturesData, groupsInfo, seats, departments, communes, elections]) => {
+    ]).then(([legislaturesData, groupsInfo, seats, departments, elections]) => {
         ctx.legislatures = legislaturesData.legislatures;
         ctx.groupsInfo = groupsInfo.groupes;
         ctx.seats = seats;
         ctx.departments = departments;
-        ctx.communes = communes;
         ctx.elections = elections;
 
 
@@ -114,6 +112,7 @@ function loadData() {
 
         document.getElementById("legislatureSelector").addEventListener("change", (event) => {
             let selectedLegislatureIndex = event.target.value;
+            update_blank_vote_options(ctx.legislatures[selectedLegislatureIndex].annee_debut);
             let round = document.getElementById("roundSelector").value;
             let ratio = document.getElementById("ratioSelector").value;
             drawSeats(selectedLegislatureIndex);
@@ -122,6 +121,7 @@ function loadData() {
 
         document.getElementById("roundSelector").addEventListener("change", (event) => {
             let selectedLegislatureIndex = document.getElementById("legislatureSelector").value;
+            if (selectedLegislatureIndex === "") { return; }  // no legislature selected yet
             let round = event.target.value;
             let ratio = document.getElementById("ratioSelector").value;
             depts_ratio_visualization(selectedLegislatureIndex, round, ratio);
@@ -129,12 +129,26 @@ function loadData() {
 
         document.getElementById("ratioSelector").addEventListener("change", (event) => {
             let selectedLegislatureIndex = document.getElementById("legislatureSelector").value;
+            if (selectedLegislatureIndex === "") { return; }  // no legislature selected yet
             let round = document.getElementById("roundSelector").value;
             let ratio = document.getElementById("ratioSelector").value;
             depts_ratio_visualization(selectedLegislatureIndex, round, ratio);
         });
 
     }).catch((error) => {console.error("Error loading data:", error);});
+}
+
+// Blank votes were counted together with invalid votes before 2014,
+// so the source has no blank-vote figures for earlier elections.
+function update_blank_vote_options(year) {
+    const ratioSelector = document.getElementById("ratioSelector");
+    const no_blank_votes = parseInt(year) < 2014;
+    for (const option of ratioSelector.options) {
+        if (option.value.startsWith("blancs")) { option.disabled = no_blank_votes; }
+    }
+    if (no_blank_votes && ratioSelector.value.startsWith("blancs")) {
+        ratioSelector.value = "abstentions,inscrits";
+    }
 }
 
 
@@ -340,7 +354,7 @@ function depts_ratio_visualization(selectedLegislatureIndex, round, ratio){
     legend.selectAll(".legend-label")
         .data([
             ctx.min_ratio_of_dep,
-            (ctx.min_ratio_of_dep + ctx.max_ratio_of_dep) / 4,
+            (3 * ctx.min_ratio_of_dep + ctx.max_ratio_of_dep) / 4,
             (ctx.min_ratio_of_dep + ctx.max_ratio_of_dep) / 2,
             (ctx.min_ratio_of_dep + 3 * ctx.max_ratio_of_dep) / 4,
             ctx.max_ratio_of_dep

@@ -7,10 +7,13 @@
 __pycache__/
 *.pyc
 
-# Large processed election data (not versioned)
-data/general_infos_par_communes.json
-data/listes_candidats_par_communes.json
+# Election data built by scripts/build_data.py (not versioned)
+data/raw/
+data/presidential/
 data/legi_communes.json
+
+# GitHub Pages build output
+_site/
 
 # Raw recordings
 *.mov
