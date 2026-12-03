@@ -1,0 +1,300 @@
+{
+    "partis": {
+        "LO": {
+            "nom": "Lutte ouvrière",
+            "color": "#bb0000",
+            "positionnement": "Far left",
+            "ideologie": [
+                "Trotskyism",
+                "Marxism",
+                "anti-capitalism",
+                "communism"
+            ]
+        },
+        "NPA": {
+            "nom": "Nouveau Parti anticapitaliste",
+            "color": "#bb0000",
+            "positionnement": "Far left",
+            "ideologie": [
+                "anti-capitalism",
+                "neo-communism",
+                "eco-socialism",
+                "alter-globalization",
+                "Euroscepticism",
+                "Trotskyism"
+            ]
+        },
+        "POI": {
+            "nom": "Parti ouvrier indépendant",
+            "color": "#bb0000",
+            "positionnement": "Far left",
+            "ideologie": [
+                "Marxism",
+                "anti-capitalism",
+                "Euroscepticism",
+                "internationalism",
+                "Trotskyism",
+                "communism",
+                "socialism",
+                "anarcho-syndicalism"
+            ]
+        },
+        "LFI": {
+            "nom": "La France insoumise",
+            "color": "#cc2443",
+            "positionnement": "Radical left to far left",
+            "ideologie": [
+                "eco-socialism",
+                "democratic socialism",
+                "anti-liberalism",
+                "alter-globalization",
+                "left-wing populism",
+                "protectionism",
+                "sovereignism",
+                "Euroscepticism"
+            ]
+        },
+        "PCF": {
+            "nom": "Parti communiste français",
+            "color": "#dd0000",
+            "positionnement": "Radical left",
+            "ideologie": [
+                "communism",
+                "left-wing sovereignism",
+                "soft Euroscepticism",
+                "Eurocommunism"
+            ]
+        },
+        "MRC": {
+            "nom": "Mouvement républicain et citoyen",
+            "color": "#cc6666",
+            "positionnement": "Left",
+            "ideologie": [
+                "left-wing Gaullism",
+                "sovereignism",
+                "soft Euroscepticism",
+                "interventionism",
+                "republicanism",
+                "statism",
+                "moderate protectionism"
+            ]
+        },
+        "G.s": {
+            "nom": "Génération.s",
+            "color": "#cc1e55",
+            "positionnement": "Left",
+            "ideologie": [
+                "social democracy",
+                "democratic socialism",
+                "green politics"
+            ]
+        },
+        "PS": {
+            "nom": "Parti socialiste",
+            "color": "#ff8080",
+            "positionnement": "Left",
+            "ideologie": [
+                "progressivism",
+                "social democracy",
+                "social ecology",
+                "social republicanism",
+                "pro-Europeanism",
+                "democratic socialism"
+            ]
+        },
+        "EELV": {
+            "nom": "Europe Écologie Les Verts",
+            "color": "#00c000",
+            "positionnement": "Centre-left to radical left",
+            "ideologie": [
+                "green politics",
+                "European federalism"
+            ]
+        },
+        "MDP": {
+            "nom": "Mouvement des progressistes",
+            "color": "#ffc0c0",
+            "positionnement": "Left to centre-left",
+            "ideologie": [
+                "socialism",
+                "progressivism",
+                "democratic socialism",
+                "political ecology",
+                "reformism"
+            ]
+        },
+        "SP": {
+            "nom": "Solidarité et progrès",
+            "color": "#ffc0c0",
+            "positionnement": "Centre-left",
+            "ideologie": [
+                "protectionism",
+                "sovereignism",
+                "Euroscepticism",
+                "anti-imperialism",
+                "left-wing Gaullism"
+            ]
+        },
+        "PRG": {
+            "nom": "Parti radical de gauche",
+            "color": "#ffd1dc",
+            "positionnement": "Centre-left",
+            "ideologie": [
+                "radicalism",
+                "laicism",
+                "republicanism",
+                "solidarism",
+                "social liberalism",
+                "European federalism"
+            ]
+        },
+        "MoDem": {
+            "nom": "Mouvement démocrate",
+            "color": "#ff9900",
+            "positionnement": "Centre",
+            "ideologie": [
+                "social liberalism",
+                "Christian democracy",
+                "European federalism",
+                "humanism"
+            ]
+        },
+        "RE": {
+            "nom": "Renaissance",
+            "color": "#ffeb00",
+            "positionnement": "Centre-left to right",
+            "ideologie": [
+                "social liberalism",
+                "reformism",
+                "pro-Europeanism",
+                "Third Way",
+                "transformism"
+            ]
+        },
+        "RES": {
+            "nom": "Résistons",
+            "color": "#adc1fd",
+            "positionnement": "Centre to right",
+            "ideologie": [
+                "agrarianism",
+                "ruralism",
+                "localism",
+                "humanism",
+                "protectionism",
+                "sovereignism",
+                "Christian democracy"
+            ]
+        },
+        "UMP": {
+            "nom": "Union pour un mouvement populaire",
+            "color": "#0066cc",
+            "positionnement": "Centre-right to right",
+            "ideologie": [
+                "Gaullism",
+                "conservatism",
+                "liberal conservatism",
+                "Christian democracy"
+            ]
+        },
+        "LR": {
+            "nom": "Les Républicains",
+            "color": "#0066cc",
+            "positionnement": "Centre-right to right",
+            "ideologie": [
+                "Gaullism",
+                "conservatism",
+                "liberal conservatism",
+                "Christian democracy"
+            ]
+        },
+        "LMR": {
+            "nom": "Le Mouvement de la ruralité",
+            "color": "#557819",
+            "positionnement": "Right",
+            "ideologie": [
+                "ruralism",
+                "agrarianism",
+                "conservatism",
+                "Euroscepticism",
+                "anti-globalization",
+                "traditionalism"
+            ]
+        },
+        "UPR": {
+            "nom": "Union populaire républicaine",
+            "color": "#118088",
+            "positionnement": "Right to far right",
+            "ideologie": [
+                "sovereignism",
+                "Euroscepticism",
+                "protectionism",
+                "anti-Americanism",
+                "conservatism"
+            ]
+        },
+        "Via": {
+            "nom": "Via, la voie du peuple",
+            "color": "#0000ff",
+            "positionnement": "Right to far right",
+            "ideologie": [
+                "Christian right",
+                "Christian democracy",
+                "social conservatism",
+                "paternalistic conservatism"
+            ]
+        },
+        "DLF": {
+            "nom": "Debout la France",
+            "color": "#0082c4",
+            "positionnement": "Right to far right",
+            "ideologie": [
+                "Gaullism",
+                "social Gaullism",
+                "national conservatism",
+                "soft Euroscepticism",
+                "right-wing populism",
+                "republicanism",
+                "sovereignism",
+                "nationalism",
+                "conspiracism",
+                "anti-vaccinationism"
+            ]
+        },
+        "RN": {
+            "nom": "Rassemblement national",
+            "color": "#0d378a",
+            "positionnement": "Far right",
+            "ideologie": [
+                "nationalism",
+                "national populism",
+                "social conservatism",
+                "national conservatism",
+                "anti-immigration",
+                "economic nationalism",
+                "right-wing populism",
+                "anti-globalization",
+                "protectionism",
+                "sovereignism",
+                "Euroscepticism"
+            ]
+        },
+        "REC": {
+            "nom": "Reconquête",
+            "color": "#404040",
+            "positionnement": "Far right",
+            "ideologie": [
+                "nationalism",
+                "identitarianism",
+                "national conservatism",
+                "liberal conservatism",
+                "right-wing populism",
+                "anti-immigration",
+                "anti-Islam",
+                "sovereignism",
+                "soft Euroscepticism",
+                "assimilationism",
+                "elitism"
+            ]
+        }
+    }
+}

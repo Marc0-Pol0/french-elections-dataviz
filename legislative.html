@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Legislative elections – French Elections Visualization</title>
+    <style>
+        #legislatureSelector {
+            padding: 10px;
+            font-size: 16px;
+            border: 2px solid #ccc;
+            border-radius: 5px;
+            background-color: #fff;
+            width: 260px;
+        }
+
+        #roundSelector {
+            padding: 10px;
+            font-size: 16px;
+            border: 2px solid #ccc;
+            border-radius: 5px;
+            background-color: #fff;
+            width: 260px;
+        }
+
+        #ratioSelector {
+            padding: 10px;
+            font-size: 16px;
+            border: 2px solid #ccc;
+            border-radius: 5px;
+            background-color: #fff;
+            width: 260px;
+        }
+
+        .map {
+            position: absolute; 
+            top: 75px;
+            left: -42px;
+        }
+
+        .seats {
+            position: absolute; 
+            top: 120px; 
+            left: 500px;
+        }
+
+        .info-container {
+            position: absolute; 
+            top: 615px; 
+            left: 625px;
+        }
+
+        #textTitle {
+            position: absolute; 
+            top: 60px; 
+            left: 860px;
+        }
+
+        #goToPresidential {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+            border: none;
+            background-color: #3498db;
+            color: #fff;
+            transition: background-color 0.3s;
+        }
+        
+        #goToPresidential:hover {
+            background-color: #2980b9;
+        }
+    </style>
+</head>
+<body>
+    <button id="goToPresidential" onclick="redirectTo('presidential.html')">Presidential elections</button>
+
+    <select id="legislatureSelector"></select>
+    <select id="roundSelector">
+        <option value="1">Round 1</option>
+        <option value="2">Round 2</option>
+    </select>
+    <select id="ratioSelector">
+        <option value="abstentions,inscrits">Abstentions / registered voters</option>
+        <option value="votants,inscrits">Voters / registered voters</option>
+        <option value="blancs,inscrits">Blank votes / registered voters</option>
+        <option value="blancs,votants">Blank votes / voters</option>
+        <option value="nuls,inscrits">Invalid votes / registered voters</option>
+        <option value="nuls,votants">Invalid votes / voters</option>
+        <option value="exprimes,inscrits">Valid votes / registered voters</option>
+        <option value="exprimes,votants">Valid votes / voters</option>
+    </select>
+    <div id="textTitle">
+        <h2>Final results of the election</h2>
+    </div>
+    <div id="chartContainer" class="chart-container"></div>
+    <div id="infoContainer" class="info-container"></div>
+
+    <script src="js/vendor/d3.v7.min.js"></script>
+    <script src="js/legislative.js"></script>
+
+    <script>
+        function redirectTo(page) {
+            window.location.href = page;
+        }
+    </script>
+</body>
+</html>
+

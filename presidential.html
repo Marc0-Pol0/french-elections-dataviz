@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Presidential elections – French Elections Visualization</title>
+    <!-- https://d3js.org/ -->
+    <script type="text/javascript" src="js/vendor/d3.v7.min.js"></script>
+    <script type="text/javascript" src="js/presidential.js"></script>
+    <style type="text/css">
+
+        #electionSelect {
+            padding: 10px;
+            font-size: 16px;
+            border: 2px solid #ccc;
+            border-radius: 5px;
+            background-color: #fff;
+            width: 320px;
+        }
+
+        #visSelect {
+            padding: 10px;
+            font-size: 16px;
+            border: 2px solid #ccc;
+            border-radius: 5px;
+            background-color: #fff;
+            width: 320px;
+        }
+
+        #franceButton {
+            position: absolute;
+            top: 705px;
+            left: 1000px;
+            z-index: 9999;
+            padding: 10px;
+            font-size: 16px;
+            border: 2px solid #ccc;
+            border-radius: 5px;
+            background-color: #fff;
+        }
+
+        /* Optional: Add hover effect for better user experience */
+            select:hover {
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(255, 245, 245, 0.2);
+        }
+        
+        /* CSS rules for the main SVG */
+        body {
+            background-color: #747465;
+        }
+
+        #goToPresidential {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+            border: none;
+            background-color: #3498db;
+            color: #fff;
+            transition: background-color 0.3s;
+        }
+        #goToPresidential:hover {
+            background-color: #2980b9;
+        }
+
+        
+        .main-svg {
+        background-color: #f0f0f0;
+        /* border: 2px dashed blue;*/
+        border: 1px solid #ccc;
+        border-radius: 10px;
+        position: absolute; 
+        top: 70px; 
+        left: 10px;
+        }
+
+        /* CSS rules for the department SVG */
+        .dept-svg {
+            background-color: #f0f0f0;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            position: absolute; 
+            top: 70px; 
+            left: 610px;
+
+        }
+
+        /* CSS rules for the margins SVG */
+        .margins-svg {
+            /*fill: green;*/
+            background-color: #f0f0f0;
+            border: 1px solid #ccc; 
+            border-radius: 10px;
+            position: absolute; 
+            top: 70px; 
+            left: 1210px;
+        }
+        /* CSS rules for the below SVG */
+        /* .below-svg text {
+            fill: green;
+        } */
+        .below-svg{
+            background-color: #f0f0f0;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            position: absolute; 
+            top: 685px; 
+            left: 10px;
+        }
+        .candi-svg{
+            background-color: #f0f0f0;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            position: absolute; 
+            top: 685px; 
+            left: 1210px;
+        }
+
+        .candi-svg_2{
+            background-color: #f0f0f0;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            position: absolute; 
+            top: 685px; 
+            left: 1810px;
+        }
+
+    </style>
+</head>
+
+<body onload="createViz()">
+    <button id="goToPresidential" onclick="redirectTo('legislative.html')">Legislative elections</button>
+    <div id="main">
+        <select id="electionSelect" onchange="updateElection()">
+            <option value="2022_pres_t2">2022 presidential election - Round 2</option>
+            <option value="2022_pres_t1">2022 presidential election - Round 1</option>
+            <option value="2017_pres_t2">2017 presidential election - Round 2</option>
+            <option value="2017_pres_t1">2017 presidential election - Round 1</option>
+            <option value="2012_pres_t2">2012 presidential election - Round 2</option>
+            <option value="2012_pres_t1">2012 presidential election - Round 1</option>
+            <option value="2007_pres_t2">2007 presidential election - Round 2</option>
+            <option value="2007_pres_t1">2007 presidential election - Round 1</option>
+            <option value="2002_pres_t2">2002 presidential election - Round 2</option>
+            <option value="2002_pres_t1">2002 presidential election - Round 1</option>
+
+            
+        </select>
+        <select id="visSelect" onchange="updateVis()">
+            <option value="abstentions,inscrits">Ratio of abstentions to registered voters</option>
+            <option value="votants,inscrits">Ratio of voters to registered voters</option>
+            <option value="blancs,inscrits">Ratio of blank votes to registered voters</option>
+            <option value="blancs,votants">Ratio of blank votes to voters</option>
+            <option value="nuls,inscrits">Ratio of invalid votes to registered voters</option>
+            <option value="nuls,votants">Ratio of invalid votes to voters</option>
+            <option value="exprimes,inscrits">Ratio of valid votes to registered voters</option>
+            <option value="exprimes,votants">Ratio of valid votes to voters</option>
+        </select>
+        <button id="franceButton" onclick="back_to_france_candidates()">Back to France</button>
+    </div>
+
+    <script>
+        function redirectTo(page) {
+            window.location.href = page;
+        }
+    </script>
+</body>
+
+</html>

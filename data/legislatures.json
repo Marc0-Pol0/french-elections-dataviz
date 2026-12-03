@@ -1,0 +1,199 @@
+{
+    "legislatures": [
+        {
+            "numero": 12,
+            "annee_debut": "2002",
+            "annee_fin": "2007",
+            "groupes_politiques": [
+                {
+                    "nom": "UMP",
+                    "nombre_sieges": 365
+                },
+                {
+                    "nom": "SOC",
+                    "nombre_sieges": 141
+                },
+                {
+                    "nom": "UDF",
+                    "nombre_sieges": 29
+                },
+                {
+                    "nom": "COM",
+                    "nombre_sieges": 21
+                },
+                {
+                    "nom": "NI",
+                    "nombre_sieges": 21
+                }
+            ]
+        },
+        {
+            "numero": 13,
+            "annee_debut": "2007",
+            "annee_fin": "2012",
+            "groupes_politiques": [
+                {
+                    "nom": "UMP",
+                    "nombre_sieges": 308
+                },
+                {
+                    "nom": "SRC",
+                    "nombre_sieges": 194
+                },
+                {
+                    "nom": "NC",
+                    "nombre_sieges": 24
+                },
+                {
+                    "nom": "GDR",
+                    "nombre_sieges": 21
+                },
+                {
+                    "nom": "NI",
+                    "nombre_sieges": 11
+                },
+                {
+                    "nom": "VAC",
+                    "nombre_sieges": 19
+                }
+            ]
+        },
+        {
+            "numero": 14,
+            "annee_debut": "2012",
+            "annee_fin": "2017",
+            "groupes_politiques": [
+                {
+                    "nom": "SER",
+                    "nombre_sieges": 284
+                },
+                {
+                    "nom": "RRDP",
+                    "nombre_sieges": 18
+                },
+                {
+                    "nom": "GDR",
+                    "nombre_sieges": 15
+                },
+                {
+                    "nom": "LR",
+                    "nombre_sieges": 199
+                },
+                {
+                    "nom": "UDI",
+                    "nombre_sieges": 27
+                },
+                {
+                    "nom": "NI",
+                    "nombre_sieges": 26
+                },
+                {
+                    "nom": "VAC",
+                    "nombre_sieges": 8
+                }
+            ]
+        },
+        {
+            "numero": 15,
+            "annee_debut": "2017",
+            "annee_fin": "2022",
+            "groupes_politiques": [
+                {
+                    "nom": "LREM",
+                    "nombre_sieges": 267
+                },
+                {
+                    "nom": "MoDem",
+                    "nombre_sieges": 57
+                },
+                {
+                    "nom": "AE",
+                    "nombre_sieges": 22
+                },
+                {
+                    "nom": "LR",
+                    "nombre_sieges": 101
+                },
+                {
+                    "nom": "SOC",
+                    "nombre_sieges": 28
+                },
+                {
+                    "nom": "UDI",
+                    "nombre_sieges": 19
+                },
+                {
+                    "nom": "LT",
+                    "nombre_sieges": 18
+                },
+                {
+                    "nom": "LFI",
+                    "nombre_sieges": 17
+                },
+                {
+                    "nom": "GDR",
+                    "nombre_sieges": 15
+                },
+                {
+                    "nom": "NI",
+                    "nombre_sieges": 23
+                },
+                {
+                    "nom": "VAC",
+                    "nombre_sieges": 10
+                }
+            ]
+        },
+        {
+            "numero": 16,
+            "annee_debut": "2022",
+            "annee_fin": "2027",
+            "groupes_politiques": [
+                {
+                    "nom": "RE",
+                    "nombre_sieges": 170
+                },
+                {
+                    "nom": "DEM",
+                    "nombre_sieges": 51
+                },
+                {
+                    "nom": "HOR",
+                    "nombre_sieges": 30
+                },
+                {
+                    "nom": "RN",
+                    "nombre_sieges": 88
+                },
+                {
+                    "nom": "LFI-NUPES",
+                    "nombre_sieges": 75
+                },
+                {
+                    "nom": "LR",
+                    "nombre_sieges": 62
+                },
+                {
+                    "nom": "SOC",
+                    "nombre_sieges": 31
+                },
+                {
+                    "nom": "ECO-NUPES",
+                    "nombre_sieges": 23
+                },
+                {
+                    "nom": "GDR-NUPES",
+                    "nombre_sieges": 22
+                },
+                {
+                    "nom": "LIOT",
+                    "nombre_sieges": 21
+                },
+                {
+                    "nom": "NI",
+                    "nombre_sieges": 4
+                }
+            ]
+        }
+    ]
+}

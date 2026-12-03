@@ -1,0 +1,301 @@
+{
+    "groupes": {
+        "LFI": {
+            "nom": "Groupe La France insoumise",
+            "positionnement": "Radical left to far left",
+            "left-right": 0,
+            "color": "#ED302C",
+            "ideologie": [
+                "eco-socialism",
+                "democratic socialism",
+                "anti-liberalism",
+                "alter-globalization",
+                "left-wing sovereignism",
+                "left-wing populism"
+            ]
+        },
+        "LFI-NUPES": {
+            "nom": "Groupe La France insoumise - Nouvelle Union populaire écologique et sociale",
+            "positionnement": "Radical left to far left",
+            "left-right": 0,
+            "color": "#E42313",
+            "ideologie": [
+                "eco-socialism",
+                "democratic socialism",
+                "anti-liberalism",
+                "alter-globalization",
+                "left-wing sovereignism",
+                "left-wing populism"
+            ]
+        },
+        "COM": {
+            "nom": "Groupe Communistes et républicains",
+            "positionnement": "Radical left to left",
+            "left-right": 1,
+            "color": "#A41914",
+            "ideologie": [
+                "communism",
+                "democratic socialism",
+                "anti-colonialism"
+            ]
+        },
+        "GDR": {
+            "nom": "Groupe de la Gauche démocrate et républicaine",
+            "positionnement": "Radical left to left",
+            "left-right": 1,
+            "color": "#A41914",
+            "ideologie": [
+                "communism",
+                "democratic socialism",
+                "anti-colonialism"
+            ]
+        },
+        "GDR-NUPES": {
+            "nom": "Groupe de la Gauche démocrate et républicaine - Nouvelle Union populaire écologique et sociale",
+            "positionnement": "Radical left to left",
+            "left-right": 1,
+            "color": "#991414",
+            "ideologie": [
+                "communism",
+                "democratic socialism",
+                "anti-colonialism"
+            ]
+        },
+        "ECO-NUPES": {
+            "nom": "Groupe écologiste - Nouvelle Union populaire écologique et sociale",
+            "positionnement": "Left",
+            "left-right": 2,
+            "color": "#77AA79",
+            "ideologie": [
+                "progressivism",
+                "green politics",
+                "alter-globalization",
+                "democratic socialism",
+                "European federalism"
+            ]
+        },
+        "SOC": {
+            "nom": "Groupe Socialistes et apparentés",
+            "positionnement": "Centre-left to left",
+            "left-right": 3,
+            "color": "#DA78AF",
+            "ideologie": [
+                "progressivism",
+                "social democracy",
+                "democratic socialism",
+                "social ecology"
+            ]
+        },
+        "SRC": {
+            "nom": "Groupe socialiste, radical, citoyen et divers gauche",
+            "positionnement": "Centre-left to left",
+            "left-right": 3,
+            "color": "#DA78AF",
+            "ideologie": [
+                "progressivism",
+                "social democracy",
+                "democratic socialism",
+                "social ecology"
+            ]
+        },
+        "SER": {
+            "nom": "Groupe socialiste, écologiste et républicain",
+            "positionnement": "Centre-left to left",
+            "left-right": 3,
+            "color": "#DA78AF",
+            "ideologie": [
+                "progressivism",
+                "social democracy",
+                "democratic socialism",
+                "social ecology"
+            ]
+        },
+        "RRDP": {
+            "nom": "Groupe radical, républicain, démocrate et progressiste",
+            "positionnement": "Centre-left",
+            "left-right": 4,
+            "color": "#A55199",
+            "ideologie": [
+                "radicalism",
+                "solidarism",
+                "progressivism",
+                "republicanism"
+            ]
+        },
+        "LREM": {
+            "nom": "Groupe La République en marche",
+            "positionnement": "Centre",
+            "left-right": 5,
+            "color": "#702A82",
+            "ideologie": [
+                "social liberalism",
+                "European federalism",
+                "Third Way",
+                "pro-Europeanism",
+                "social democracy"
+            ]
+        },
+        "RE": {
+            "nom": "Groupe Renaissance",
+            "positionnement": "Centre",
+            "left-right": 5,
+            "color": "#61468F",
+            "ideologie": [
+                "social liberalism",
+                "European federalism",
+                "Third Way",
+                "pro-Europeanism",
+                "social democracy"
+            ]
+        },
+        "MoDem": {
+            "nom": "Groupe du Mouvement démocrate et apparentés",
+            "positionnement": "Centre",
+            "left-right": 6,
+            "color": "#F26D22",
+            "ideologie": [
+                "social liberalism",
+                "Christian democracy",
+                "European federalism"
+            ]
+        },
+        "DEM": {
+            "nom": "Groupe Mouvement démocrate et démocrates apparentés",
+            "positionnement": "Centre",
+            "left-right": 6,
+            "color": "#CE5215",
+            "ideologie": [
+                "social liberalism",
+                "Christian democracy",
+                "European federalism"
+            ]
+        },
+        "LT": {
+            "nom": "Groupe Libertés et territoires",
+            "positionnement": "Centre-left to centre-right",
+            "left-right": 7,
+            "color": "#66BF74",
+            "ideologie": [
+                "big tent"
+            ]
+        },
+        "LIOT": {
+            "nom": "Groupe Liberté, indépendants, outre-mer et territoires",
+            "positionnement": "Centre-left to centre-right",
+            "left-right": 7,
+            "color": "#F8D434",
+            "ideologie": [
+                "big tent"
+            ]
+        },
+        "AE": {
+            "nom": "Groupe Agir ensemble",
+            "positionnement": "Centre-right",
+            "left-right": 8,
+            "color": "#C7C034",
+            "ideologie": [
+                "social liberalism",
+                "republicanism",
+                "pro-Europeanism"
+            ]
+        },
+        "UDF": {
+            "nom": "Groupe Union pour la démocratie française",
+            "positionnement": "Centre-right",
+            "left-right": 9,
+            "color": "#94B7E1",
+            "ideologie": [
+                "social liberalism",
+                "liberal conservatism",
+                "Christian democracy",
+                "European federalism"
+            ]
+        },
+        "NC": {
+            "nom": "Groupe Nouveau Centre",
+            "positionnement": "Centre-right",
+            "left-right": 10,
+            "color": "#94B7E1",
+            "ideologie": [
+                "social liberalism",
+                "Christian democracy",
+                "pro-Europeanism"
+            ]
+        },
+        "UDI": {
+            "nom": "Groupe Union des démocrates et indépendants",
+            "positionnement": "Centre-right",
+            "left-right": 10,
+            "color": "#94B7E1",
+            "ideologie": [
+                "social liberalism",
+                "Christian democracy",
+                "pro-Europeanism"
+            ]
+        },
+        "HOR": {
+            "nom": "Groupe Horizons et apparentés",
+            "positionnement": "Centre-right to right",
+            "left-right": 11,
+            "color": "#32B3CA",
+            "ideologie": [
+                "liberalism",
+                "republicanism",
+                "pro-Europeanism"
+            ]
+        },
+        "UMP": {
+            "nom": "Groupe de l'Union pour un mouvement populaire",
+            "positionnement": "Centre-right to right",
+            "left-right": 12,
+            "color": "#314AD4",
+            "ideologie": [
+                "Gaullism",
+                "conservatism",
+                "liberal conservatism",
+                "Christian democracy"
+            ]
+        },
+        "LR": {
+            "nom": "Groupe Les Républicains",
+            "positionnement": "Centre-right to right",
+            "left-right": 12,
+            "color": "#314AD4",
+            "ideologie": [
+                "Gaullism",
+                "conservatism",
+                "liberal conservatism",
+                "Christian democracy"
+            ]
+        },
+        "RN": {
+            "nom": "Groupe Rassemblement national",
+            "positionnement": "Far right",
+            "left-right": 13,
+            "color": "#35495E",
+            "ideologie": [
+                "nationalism",
+                "national populism",
+                "social conservatism",
+                "national conservatism",
+                "anti-immigration",
+                "economic nationalism",
+                "right-wing populism",
+                "anti-globalization",
+                "protectionism",
+                "sovereignism",
+                "Euroscepticism"
+            ]
+        },
+        "NI": {
+            "nom": "Non-attached members",
+            "left-right": 14,
+            "color": "#8D949A"
+        },
+        "VAC": {
+            "nom": "Vacant or unfilled seats",
+            "left-right": 15,
+            "color": "#000000"
+        }
+    }
+}

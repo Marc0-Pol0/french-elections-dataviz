@@ -1,0 +1,17 @@
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.pyc
+
+# Large processed election data (not versioned)
+data/general_infos_par_communes.json
+data/listes_candidats_par_communes.json
+data/legi_communes.json
+
+# Raw recordings
+*.mov
+*.mp4
