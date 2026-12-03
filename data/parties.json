@@ -295,6 +295,32 @@
                 "assimilationism",
                 "elitism"
             ]
+        },
+        "MPF": {
+            "nom": "Mouvement pour la France",
+            "color": "#8040c0",
+            "positionnement": "Right to far right",
+            "ideologie": [
+                "national conservatism",
+                "social conservatism",
+                "sovereignism",
+                "Euroscepticism",
+                "protectionism",
+                "economic patriotism",
+                "economic liberalism",
+                "anti-immigration"
+            ]
+        },
+        "MNR": {
+            "nom": "Mouvement national républicain",
+            "color": "#404040",
+            "positionnement": "Far right",
+            "ideologie": [
+                "Nouvelle Droite",
+                "national conservatism",
+                "economic liberalism",
+                "Euroscepticism"
+            ]
         }
     }
 }
