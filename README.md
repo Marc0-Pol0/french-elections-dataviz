@@ -2,6 +2,8 @@
 
 Interactive D3.js visualization of French presidential and legislative elections from 2002 to 2022, from the national level down to each of France's ~35,000 communes.
 
+**[Live demo](https://marc0-pol0.github.io/french-elections-dataviz/)**
+
 ![Presidential elections page: ratio map, department drill-down and margin map](docs/demo-presidential.gif)
 
 ## Context
@@ -9,8 +11,9 @@ Interactive D3.js visualization of French presidential and legislative elections
 - **Course:** INF552 Data Visualization, École Polytechnique, fall 2023 (final project).
 - **Team:** two-person project with Thomas Batique. We worked jointly on both pages and on the data preprocessing.
 - **What is ours:** the visualizations, the interaction design, the data preprocessing and the hemicycle layout generator. The page skeleton (a `ctx` state object and a `createViz()` entry point) follows the course's lab template.
-- **Libraries and data:** [D3.js v7](https://d3js.org/) (vendored in `js/vendor/`). Election results come from data.gouv.fr's aggregated election data, department and commune boundaries from [france-geojson](https://github.com/gregoiredavid/france-geojson) (Grégoire David, Philippe Carle, Jean-Marie Leroux). Party and parliamentary-group information was collected from Wikipedia (scraping plus manual extraction), and party colors from the Assemblée nationale and the Ministère de l'Intérieur.
-- The full write-up is in [`docs/report.pdf`](docs/report.pdf). The interface was translated from French to English when the project was published. The screenshots and GIFs show the original French interface.
+- **Libraries and data:** [D3.js v7](https://d3js.org/) (vendored in `js/vendor/`). Election results come from data.gouv.fr's [aggregated election data](https://www.data.gouv.fr/fr/datasets/donnees-des-elections-agregees/) (Licence Ouverte). Department and commune boundaries come from [france-geojson](https://github.com/gregoiredavid/france-geojson) (Grégoire David, Philippe Carle, Jean-Marie Leroux), built from IGN Admin Express and INSEE data. Party and parliamentary-group information was collected from Wikipedia (scraping plus manual extraction). Party colors come from the Assemblée nationale and the Ministère de l'Intérieur, and from Wikipedia for the two parties that no longer exist (MPF, MNR). Candidate photos come from Wikimedia Commons and are credited in [`img/candidates/CREDITS.md`](img/candidates/CREDITS.md).
+- **Added for publication (2026):** the original preprocessing scripts were lost, so [`scripts/build_data.py`](scripts/build_data.py) rebuilds the data from the current data.gouv.fr release. The site now loads one election at a time and is deployed to GitHub Pages, and the interface was translated from French to English.
+- The full write-up is in [`docs/report.pdf`](docs/report.pdf).
 
 ## What it does
 
@@ -27,42 +30,37 @@ A landing page leads to two linked pages.
 
 **Legislative elections (12th to 16th legislatures, 2002–2027).** A ratio map by department for each round, next to a 577-seat hemicycle of the National Assembly. Seats are colored by parliamentary group and ordered from left to right. Hovering a seat shows the group's name, seat count, position and ideologies.
 
-Blank votes were counted together with invalid votes before 2014, so blank-vote ratios are only meaningful for elections from 2014 onwards.
+Blank votes were counted together with invalid votes before 2014, so the blank-vote ratios are available from 2014 onwards.
 
 ![Legislative elections page: hemicycle transition between legislatures](docs/demo-legislative.gif)
 
 ## Technical highlights
 
-- **Scaling the data down for the browser.** The raw data.gouv.fr files record results per polling station: 1.9 GB for candidate results and 300 MB for general results. We aggregated them to commune level in Python, cutting them to 450 MB and 140 MB. We then converted them to JSON keyed by commune code, so the browser can aggregate any department or the whole country on the fly.
+- **Scaling the data down for the browser.** The source records results per polling station: 64,000 to 70,000 of them per election, and 2.4 GB of CSV for the candidate results alone. [`scripts/build_data.py`](scripts/build_data.py) aggregates them to commune level with DuckDB and writes one JSON file per presidential election, keyed by commune code. The page fetches only the election being viewed and aggregates any department, or the whole country, on the fly.
 - **Adaptive per-department projection.** Each drill-down builds a dedicated Albers projection. Its center is the department's centroid, and its scale is derived from the department's geographic bounding box, with manual adjustments for special cases such as Corsica. Departments of very different sizes therefore all fill the panel.
 - **Linked, multi-scale views.** One shared state (selected election, ratio, department and commune) drives all six presidential views. Every click or dropdown change re-renders the affected views consistently.
 - **Generated hemicycle layout.** [`scripts/seats.py`](scripts/seats.py) places 577 seats on 10 concentric arcs with near-constant spacing. It then sorts them by angle, so that groups fill the chamber from left to right as in the real Assembly. When you switch legislatures, the color transition is staggered seat by seat along the arc.
-- **Consistent party colors.** Candidates use the Ministère de l'Intérieur party colors in the bar chart, the margin map and the candidate map, so the same political family keeps the same color across views and elections.
+- **Consistent party colors.** Candidates keep their party's color in the bar chart, the margin map and the candidate map, so the same political family keeps the same color across views and elections.
+- **Reproducible deployment.** A GitHub Actions workflow ([`.github/workflows/pages.yml`](.github/workflows/pages.yml)) rebuilds the data from data.gouv.fr on every push and deploys the site to GitHub Pages, so the generated data (about 190 MB) never enters the repository.
 
 ## Getting started
 
-The site is static. Serve the repository root with any HTTP server and open it in a browser:
+The quickest way is the [live demo](https://marc0-pol0.github.io/french-elections-dataviz/).
+
+To run it locally, build the election data (this downloads about 230 MB from data.gouv.fr and takes about a minute), then serve the repository root with any HTTP server:
 
 ```bash
+pip install -r requirements.txt
+python3 scripts/build_data.py
 python3 -m http.server 8000
 # then open http://localhost:8000
 ```
 
-**Missing processed data.** The pages need three processed election files that are not included in this repository. The original files and the preprocessing scripts that built them from data.gouv.fr's aggregated results are no longer available. Without these files the pages load but draw nothing. To run the site, place the files in `data/` with this structure:
-
-| File | Used by | Structure |
-| --- | --- | --- |
-| `general_infos_par_communes.json` | presidential | `{commune_code: {"elections": {"2022_pres_t2": {"inscrits", "abstentions", "votants", "blancs", "nuls", "exprimes"}, ...}}}` |
-| `listes_candidats_par_communes.json` | presidential | `{commune_code: {"elections": {"2022_pres_t2": [{"nom", "prenom", "voix"}, ...], ...}}}` |
-| `legi_communes.json` | legislative | Same structure as the first file, with keys such as `"2022_legi_t1"` |
-
-Election keys follow the pattern `<year>_pres_t<round>` or `<year>_legi_t<round>`. The French field names are registered voters, abstentions, voters, blank, invalid and valid votes, and candidate last name, first name and votes.
-
-To regenerate the hemicycle seat positions (requires `numpy` and `matplotlib`), run `python3 scripts/seats.py`.
+`build_data.py` only needs `duckdb`; `numpy` and `matplotlib` are for regenerating the hemicycle seat positions with `python3 scripts/seats.py`.
 
 ## Results
 
-These screenshots from the report show the original French interface.
+These screenshots from the report show the original French interface and the 2023 release of the data.
 
 **Ratio map and commune drill-down.** Ratio of invalid votes to registered voters, 2022 presidential election round 2, with the Marne department broken down by commune.
 
@@ -100,8 +98,12 @@ These screenshots from the report show the original French interface.
 │   ├── contour-des-departements.geojson, contour-des-communes.geojson
 │   ├── parties.json, candidate_parties.json        Party info and candidate → party mapping
 │   ├── parliamentary_groups.json, legislatures.json  Group info and seats per legislature
-│   └── seats.json             Hemicycle seat positions (generated by scripts/seats.py)
-├── img/candidates/            Candidate photos used in the candidate card
-├── scripts/seats.py           Hemicycle layout generator
+│   ├── seats.json             Hemicycle seat positions (generated by scripts/seats.py)
+│   └── presidential/, legi_communes.json            Election results (generated by scripts/build_data.py)
+├── img/candidates/            Candidate photos and their credits
+├── scripts/
+│   ├── build_data.py          Downloads and aggregates the election results
+│   └── seats.py               Hemicycle layout generator
+├── .github/workflows/pages.yml  Builds the data and deploys to GitHub Pages
 └── docs/                      Report, figures and demo GIFs
 ```
