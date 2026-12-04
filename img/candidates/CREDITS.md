@@ -2,7 +2,7 @@
 
 The candidate photos come from Wikimedia Commons. All but two are the images shown in the infobox of each candidate's French Wikipedia article in December 2023, when the project was made. The photos of Jacques Cheminade and Emmanuel Macron used at the time were later deleted from Commons, so they were replaced in 2026 with the current infobox images.
 
-All photos were cropped and resized to 431 × 607 pixels. Each one is shared under the licence of its original, given below. They also appear in the screenshots and GIFs in [`docs/`](../../docs).
+All photos were cropped and resized to 431 × 607 pixels. Each one is shared under the licence of its original, given below. They also appear in the demo GIFs in [`docs/`](../../docs).
 
 | File | Candidate | Original on Wikimedia Commons | Author | Licence |
 | --- | --- | --- | --- | --- |

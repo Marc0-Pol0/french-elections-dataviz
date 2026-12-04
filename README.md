@@ -30,6 +30,8 @@ A landing page leads to two linked pages.
 5. **Candidate card.** Clicking a bar shows the candidate's photo, party, political position and ideologies.
 6. **Candidate vote map.** The selected candidate's votes in each department.
 
+![Presidential elections page: candidate bar chart, candidate card and vote map](docs/demo-candidate.gif)
+
 **Legislative elections (12th to 16th legislatures, 2002–2024).** A ratio map by department for each round, next to a 577-seat hemicycle of the National Assembly. Seats are colored by parliamentary group and ordered from left to right. Hovering a seat shows the group's name, seat count, position and ideologies.
 
 Blank votes were counted together with invalid votes before 2014, so the blank-vote ratios are available from 2014 onwards.
@@ -60,32 +62,6 @@ python3 -m http.server 8000
 
 `build_data.py` only needs `duckdb`; `numpy` and `matplotlib` are for regenerating the hemicycle seat positions with `python3 scripts/seats.py`.
 
-## Results
-
-These screenshots from the report show the original French interface and the 2023 release of the data.
-
-**Ratio map and commune drill-down.** Ratio of invalid votes to registered voters, 2022 presidential election round 2, with the Marne department broken down by commune.
-
-![Ratio map and department drill-down](docs/figures/ratio-map-and-department.png)
-
-| Margin map (2007, round 2) | Legislative ratio map (2022, round 2) |
-| --- | --- |
-| ![Margin map](docs/figures/margin-map.png) | ![Legislative ratio map](docs/figures/legislative-ratio-map.png) |
-
-**Candidate bar chart.** National vote totals, 2007 presidential election round 1.
-
-![Bar chart](docs/figures/bar-chart.png)
-
-**Candidate card and vote map.** Clicking a candidate shows their party information and their votes by department.
-
-![Candidate card and vote map](docs/figures/candidate-card.png)
-
-**National Assembly hemicycle.** The 16th legislature (2022), with the details of a hovered group.
-
-![Hemicycle](docs/figures/hemicycle.png)
-
-![Bar chart and candidate drill-down](docs/demo-candidate.gif)
-
 ## Repository structure
 
 ```
@@ -107,5 +83,5 @@ These screenshots from the report show the original French interface and the 202
 │   ├── build_data.py          Downloads and aggregates the election results
 │   └── seats.py               Hemicycle layout generator
 ├── .github/workflows/pages.yml  Builds the data and deploys to GitHub Pages
-└── docs/                      Report, figures and demo GIFs
+└── docs/                      Report and demo GIFs
 ```
